@@ -1,6 +1,6 @@
-all : bin/testListArray bin/testNode
+all: bin/testListArray bin/testNode bin/testListLinked bin/testPoint2D bin/testCircle
 
-bin/testListArray : List.h ListArray.h testListArray.cpp
+bin/testListArray: testListArray.cpp ListArray.h List.h
 	mkdir -p bin
 	g++ -o bin/testListArray testListArray.cpp
 
@@ -8,28 +8,38 @@ bin/testNode: testNode.cpp Node.h
 	mkdir -p bin
 	g++ -o bin/testNode testNode.cpp
 
-bin/testListLinked: testListLinked.cpp ListLinked.h
+bin/testListLinked: testListLinked.cpp ListLinked.h List.h Node.h
 	mkdir -p bin
 	g++ -o bin/testListLinked testListLinked.cpp
 
-bin/testPoint2D: testPoint2D.cpp Point2D.cpp
+Point2D.o: Point2D.cpp Point2D.h
+	g++ -c Point2D.cpp
+
+bin/testPoint2D: testPoint2D.cpp Point2D.o
 	g++ -c testPoint2D.cpp
 	mkdir -p bin
 	g++ -o bin/testPoint2D testPoint2D.o Point2D.o
 
-bin/testCircle: testCircle.cpp Circle.o Shape.o Point2D.o
-	 g++ -c testCircle.cpp
-	 mkdir -p bin
-	 g++ -o bin/testCircle testCircle.o Circle.o Shape.o Point2D.o
+Shape.o: Shape.cpp Shape.h Point2D.h
+	g++ -c Shape.cpp
 
-Point2D.o : Point2D.cpp Point2D.h
-	g++ -c Point2D.cpp
-
-Circle.o : Circle.cpp Circle.h
+Circle.o: Circle.cpp Circle.h Shape.h Point2D.h
 	g++ -c Circle.cpp
 
-Shape.o : Shape.h Shape.cpp Point2D.h
-	g++ -c Shape.cpp
-clean :
-	rm -r *.o *.gch *.pch bin
+bin/testCircle: testCircle.cpp Circle.o Shape.o Point2D.o
+	g++ -c testCircle.cpp
+	mkdir -p bin
+	g++ -o bin/testCircle testCircle.o Circle.o Shape.o Point2D.o
 
+Rectangle.o: Rectangle.cpp Rectangle.h Shape.h Point2D.h
+	g++ -c Rectangle.cpp
+
+test: all
+	./bin/testListArray
+	./bin/testNode
+	./bin/testListLinked
+	./bin/testPoint2D
+	./bin/testCircle
+
+clean:
+	rm -rf *.o *.gch *.pch bin
