@@ -1,0 +1,6 @@
+all : bin/testListArray
+bin/testListArray : List.h ListArray.h testListArray.cpp
+	mkdir -p bin
+	g++ -o bin/testListArray testListArray.cpp
+clean :
+	rm -r *.o *.gch *.pch bin
