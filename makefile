@@ -20,6 +20,9 @@ bin/testPoint2D: testPoint2D.cpp Point2D.cpp
 Point2D.o : Point2D.cpp Point2D.h
 	g++ -c Point2D.cpp
 
+Shape.o : Shape.h Shape.cpp Point2D.h
+	g++ -c Shape.cpp
+
 clean :
 	rm -r *.o *.gch *.pch bin
 
