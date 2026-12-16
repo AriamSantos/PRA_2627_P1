@@ -1,3 +1,6 @@
+
+all: bin/testListArray bin/testNode bin/testListLinked bin/testPoint2D bin/testCircle bin/testRectangle bin/testSquare bin/testDrawing
+
 # ---------- Listas (templates: solo .h) ----------
 bin/testListArray: testListArray.cpp ListArray.h List.h
 	mkdir -p bin
@@ -64,6 +67,7 @@ test: all
 	./bin/testCircle
 	./bin/testRectangle
 	./bin/testSquare
+	./bin/testDrawing
 
 clean:
 	rm -rf *.o *.gch *.pch bin
